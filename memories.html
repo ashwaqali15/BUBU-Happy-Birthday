@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Beautiful Memories ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top, #63334c, transparent 55%),
+        linear-gradient(135deg, #170d18, #351728, #170d18);
+    color: #ffe8ef;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #ffc4d8;
+    font-size: clamp(28px, 5vw, 43px);
+    text-shadow: 0 0 20px #ff80ad;
+    animation: fadeIn 1.5s ease;
+}
+
+.subtitle {
+    margin: 13px 0 45px;
+    color: #e8b5c8;
+    font-style: italic;
+}
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.gift-card {
+    min-width: 0;
+    padding: 25px 15px;
+    background: #ffffff0d;
+    border: 1px solid #e99ab855;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px #0005;
+    backdrop-filter: blur(8px);
+    transition: .4s;
+}
+
+.gift-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #f78db855;
+}
+
+.gift {
+    position: relative;
+    width: 125px;
+    height: 105px;
+    margin: 30px auto 25px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 125px;
+    height: 78px;
+    background: linear-gradient(135deg, #ff9cbd, #c94f80);
+    border-radius: 5px 5px 12px 12px;
+    box-shadow: inset -8px 0 #9e365f55;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    left: 51px;
+    width: 22px;
+    height: 100%;
+    background: #ffe1a8;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 12px;
+    left: -8px;
+    width: 141px;
+    height: 25px;
+    background: linear-gradient(135deg, #ffb5ce, #e76d9b);
+    border-radius: 5px;
+    z-index: 2;
+    transform-origin: left bottom;
+    transition: transform .8s ease;
+}
+
+.bow {
+    position: absolute;
+    top: -10px;
+    left: 45px;
+    width: 35px;
+    height: 20px;
+    z-index: 3;
+}
+
+.bow::before,
+.bow::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 17px;
+    border: 6px solid #ffe1a8;
+    border-radius: 50% 50% 0 50%;
+}
+
+.bow::before {
+    left: -7px;
+    transform: rotate(25deg);
+}
+
+.bow::after {
+    right: -7px;
+    transform: rotate(65deg);
+}
+
+.gift.opened .gift-lid {
+    transform: translate(-15px, -45px) rotate(-28deg);
+}
+
+.gift.opened {
+    transform: scale(1.05);
+}
+
+.gift-title {
+    color: #ffd0df;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.gift-hint {
+    color: #d8a9bb;
+    font-size: 14px;
+}
+
+.memory {
+    display: none;
+    margin-top: 22px;
+    animation: reveal .8s ease both;
+}
+
+.memory.show {
+    display: block;
+}
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.photos img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    background: #f8dce6;
+    padding: 5px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px #0006;
+    transition: .4s;
+}
+
+.photos img:hover {
+    transform: rotate(-3deg) scale(1.05);
+}
+
+.memory p {
+    color: #f4c2d3;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+.open-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: 1px solid #f6b5cc;
+    border-radius: 25px;
+    background: #b44f79;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.open-btn:hover {
+    background: #e579a2;
+    box-shadow: 0 0 15px #ff9fbe;
+}
+
+.next {
+    margin-top: 45px;
+    padding: 15px 35px;
+    border: 1px solid #ffc0d5;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(135deg, #c65380, #92365e);
+    font-size: 16px;
+    cursor: pointer;
+    opacity: .4;
+    pointer-events: none;
+    transition: .4s;
+}
+
+.next.unlocked {
+    opacity: 1;
+    pointer-events: auto;
+    box-shadow: 0 0 25px #ff8db9;
+}
+
+.next.unlocked:hover {
+    transform: scale(1.06);
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    color: #ffabc8;
+    opacity: .7;
+    animation: fall linear forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(20px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@media(max-width: 750px) {
+    .gifts {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+    }
+
+    .gift-card {
+        padding: 25px 20px;
+    }
+
+    .photos img {
+        height: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>Our Beautiful Memories ❤️</h1>
+    <p class="subtitle">Every moment with you is a little treasure...</p>
+
+    <div class="gifts">
+
+        <!-- FIRST GIFT -->
+        <div class="gift-card">
+            <h2 class="gift-title">Our First Meet</h2>
+            <p class="gift-hint">A memory I'll always treasure ♡</p>
+
+            <div class="gift" id="gift1" onclick="openGift(1)">
+                <div class="gift-lid"></div>
+                <div class="bow"></div>
+                <div class="gift-box"></div>
+            </div>
+
+            <button class="open-btn" onclick="openGift(1)">Open My Gift ♡</button>
+
+            <div class="memory" id="memory1">
+                <div class="photos">
+                    <img src="images/first1.jpeg" alt="Our first memory">
+                    <img src="images/first2.jpeg" alt="Our first memory">
+                </div>
+                <p>The beginning of so many beautiful memories. I wish I could relive this moment with you again and again. ❤️</p>
+            </div>
+        </div>
+
+        <!-- SECOND GIFT -->
+        <div class="gift-card">
+            <h2 class="gift-title">Our Second Meet</h2>
+            <p class="gift-hint">Another chapter of us ♡</p>
+
+            <div class="gift" id="gift2" onclick="openGift(2)">
+                <div class="gift-lid"></div>
+                <div class="bow"></div>
+                <div class="gift-box"></div>
+            </div>
+
+            <button class="open-btn" onclick="openGift(2)">Open My Gift ♡</button>
+
+            <div class="memory" id="memory2">
+                <div class="photos">
+                    <img src="images/second1.jpeg" alt="Our second memory">
+                    <img src="images/second2.jpeg" alt="Our second memory">
+                </div>
+                <p>Every time I meet you, my heart finds another reason to fall for you. You're my favourite person. 💗</p>
+            </div>
+        </div>
+
+        <!-- THIRD GIFT -->
+        <div class="gift-card">
+            <h2 class="gift-title">Our Third Meet</h2>
+            <p class="gift-hint">A moment close to my heart ♡</p>
+
+            <div class="gift" id="gift3" onclick="openGift(3)">
+                <div class="gift-lid"></div>
+                <div class="bow"></div>
+                <div class="gift-box"></div>
+            </div>
+
+            <button class="open-btn" onclick="openGift(3)">Open My Gift ♡</button>
+
+            <div class="memory" id="memory3">
+                <div class="photos">
+                    <img src="images/third1.jpeg" alt="Our third memory">
+                    <img src="images/third2.jpeg" alt="Our third memory">
+                </div>
+                <p>And if I could choose again, I'd still choose every moment that brings me closer to you. Forever us. ❤️</p>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="next" id="nextButton" onclick="goNext()">
+        Continue Our Story ♡
+    </button>
+
+</div>
+
+<script>
+const openedGifts = new Set();
+
+function openGift(number) {
+    const gift = document.getElementById("gift" + number);
+    const memory = document.getElementById("memory" + number);
+
+    if (openedGifts.has(number)) return;
+
+    gift.classList.add("opened");
+    memory.classList.add("show");
+    openedGifts.add(number);
+
+    if (openedGifts.size === 3) {
+        const nextButton = document.getElementById("nextButton");
+        nextButton.classList.add("unlocked");
+        nextButton.textContent = "All memories opened! Continue ♡";
+    }
+}
+
+function goNext() {
+    if (openedGifts.size === 3) {
+        window.parent.navigateTo("notes.html");
+    }
+}
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = Math.random() > .5 ? "♡" : "❀";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 18) + "px";
+    petal.style.animationDuration = (6 + Math.random() * 7) + "s";
+
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 14000);
+}
+
+setInterval(createPetal, 600);
+</script>
+
+</body>
+</html>

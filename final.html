@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, serif;
+    color: white;
+    background:
+        radial-gradient(circle at 50% 35%, #a94370aa, transparent 45%),
+        radial-gradient(circle at 15% 80%, #77314f, transparent 40%),
+        linear-gradient(135deg, #190c19, #431a32, #170c19);
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.small {
+    color: #ffd1e0;
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    animation: fadeIn 2s ease both;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 72px);
+    line-height: 1.2;
+    color: #ffd1e1;
+    text-shadow:
+        0 0 10px #ff9fc5,
+        0 0 30px #ed659d,
+        0 0 60px #e94d91;
+    animation: birthdayGlow 3s ease-in-out infinite alternate;
+}
+
+.name {
+    display: block;
+    font-size: clamp(40px, 9vw, 85px);
+    color: #fff0f6;
+    margin-top: 12px;
+}
+
+.heart {
+    font-size: 75px;
+    margin: 25px 0;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 20px #ff8dbb);
+}
+
+.message-card {
+    width: min(100%, 650px);
+    margin-top: 15px;
+    padding: 35px 28px;
+    background: #ffffff12;
+    border: 1px solid #ffc3d755;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 50px #0005;
+    animation: rise 2s ease both;
+}
+
+.message-card h2 {
+    color: #ffd0e0;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.message-card p {
+    color: #ffe5ee;
+    font-size: 17px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.final-line {
+    color: #ffb9d1;
+    font-size: 22px;
+    font-style: italic;
+    margin-top: 28px;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #ffd3e2;
+    font-size: 19px;
+}
+
+.end {
+    margin-top: 35px;
+    color: #f8c0d4;
+    font-style: italic;
+    font-size: 14px;
+    letter-spacing: 1px;
+    animation: fadeIn 3s ease both;
+}
+
+.petal {
+    position: fixed;
+    top: -40px;
+    z-index: 1;
+    pointer-events: none;
+    color: #ffb5d0;
+    opacity: .7;
+    animation: fall linear forwards;
+}
+
+.sparkle {
+    position: fixed;
+    color: #ffe4ef;
+    pointer-events: none;
+    z-index: 1;
+    animation: sparkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes birthdayGlow {
+    from {
+        text-shadow: 0 0 10px #ff9fc5, 0 0 25px #ed659d;
+    }
+    to {
+        text-shadow: 0 0 20px #fff, 0 0 45px #ff7eb1, 0 0 75px #ed659d;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(45px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes sparkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+@media(max-width: 600px) {
+    .message-card {
+        padding: 28px 20px;
+    }
+
+    .message-card p {
+        font-size: 15px;
+    }
+
+    .heart {
+        font-size: 60px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <p class="small">A LITTLE SURPRISE, MADE WITH ALL MY LOVE</p>
+
+    <h1>
+        Happy Birthday
+        <span class="name">My Ayesha ❤️</span>
+    </h1>
+
+    <div class="heart">💗</div>
+
+    <div class="message-card">
+
+        <h2>My Baby, My Beautiful Girl ♡</h2>
+
+        <p>
+This is just a small gift from me.
+
+I hope you liked it, my love. I wanted to make something special for you, something that would remind you how much you mean to me.
+
+But honestly, this little website is nothing compared to what you deserve.
+
+You deserve all the happiness in this world, all the love, all the beautiful moments and every dream your heart wishes for.
+
+I wish I could make every birthday of yours more beautiful than the last.
+
+Thank you for being a part of my life. Thank you for all the memories, smiles and little moments that mean everything to me.
+
+No matter how many surprises I create, I will never be able to show you the full amount of love I have for you.
+        </p>
+
+        <div class="final-line">
+            You are my favourite story. ❤️
+        </div>
+
+        <div class="signature">
+            With all my love,<br>
+            Your Bubu 💗
+        </div>
+
+    </div>
+
+    <p class="end">
+        Made with endless love, just for you ♡
+    </p>
+
+</div>
+
+<script>
+function createPetal() {
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+    petal.textContent = Math.random() > .5 ? "♡" : "❀";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 20) + "px";
+    petal.style.animationDuration = (7 + Math.random() * 8) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 16000);
+}
+
+function createSparkle() {
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = "✦";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+    sparkle.style.fontSize = (8 + Math.random() * 12) + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 3000);
+}
+
+setInterval(createPetal, 450);
+setInterval(createSparkle, 700);
+</script>
+
+</body>
+</html>

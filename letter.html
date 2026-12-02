@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, #34202c, transparent 40%),
+        radial-gradient(circle at 80% 80%, #381b2d, transparent 45%),
+        #100d12;
+    color: #f9e7dc;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.heading {
+    text-align: center;
+    margin: 15px 0 30px;
+    animation: fadeIn 2s ease;
+}
+
+.heading h1 {
+    font-size: clamp(28px, 6vw, 45px);
+    color: #f4c4d4;
+    text-shadow: 0 0 20px #e57ba4;
+}
+
+.heading p {
+    color: #d9aebd;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.content {
+    width: min(100%, 1050px);
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.cake {
+    font-size: 100px;
+    animation: cakeFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px #ffb6c9);
+}
+
+.candle {
+    font-size: 24px;
+    animation: flicker 1s infinite alternate;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 105px);
+    gap: 12px;
+}
+
+.photo {
+    height: 125px;
+    padding: 6px 6px 18px;
+    background: #f6e8df;
+    box-shadow: 0 5px 20px #0008;
+    transform: rotate(-4deg);
+    transition: .4s;
+}
+
+.photo:nth-child(2) {
+    transform: rotate(5deg);
+}
+
+.photo:hover {
+    transform: rotate(0) scale(1.08);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.letter {
+    position: relative;
+    padding: 38px 32px;
+    color: #493022;
+    background:
+        linear-gradient(135deg, #f2d5a9, #d6ad7c, #f0d2a4);
+    box-shadow: 0 15px 45px #0009;
+    border: 1px solid #c89a67;
+    border-radius: 3px;
+    animation: unfold 1.5s ease both;
+}
+
+.letter::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #8f6945;
+    pointer-events: none;
+    opacity: .5;
+}
+
+.letter h2 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 25px;
+    color: #653c29;
+}
+
+.letter-text {
+    font-size: 16px;
+    line-height: 1.85;
+    white-space: pre-line;
+    min-height: 320px;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 20px;
+    font-style: italic;
+    font-size: 19px;
+}
+
+.next {
+    margin-top: 35px;
+    padding: 15px 34px;
+    border: 1px solid #f4b9cf;
+    border-radius: 30px;
+    background: #a94d72;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 0 20px #e57ba455;
+}
+
+.next:hover {
+    background: #d26e98;
+    transform: scale(1.06);
+    box-shadow: 0 0 30px #ff9fc3;
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    color: #f2a9c4;
+    opacity: .6;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cakeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes flicker {
+    from { opacity: .6; text-shadow: 0 0 5px #ff9d43; }
+    to { opacity: 1; text-shadow: 0 0 18px #ffcc65; }
+}
+
+@keyframes unfold {
+    from { opacity: 0; transform: rotateX(-15deg) translateY(30px); }
+    to { opacity: 1; transform: rotateX(0) translateY(0); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@media(max-width: 700px) {
+    .content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .left {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .cake { font-size: 75px; }
+
+    .letter {
+        padding: 30px 22px;
+    }
+
+    .letter-text {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <div class="heading">
+        <h1>For My Beautiful Girl ❤️</h1>
+        <p>A little letter from my heart to yours...</p>
+    </div>
+
+    <div class="content">
+
+        <div class="left">
+
+            <div style="text-align:center">
+                <div class="candle">🕯️</div>
+                <div class="cake">🎂</div>
+                <p style="color:#e9b7c9;margin-top:8px">
+                    Make a little wish, baby ♡
+                </p>
+            </div>
+
+            <div class="photo-grid">
+                <div class="photo">
+                    <img src="images/memory1.jpeg" alt="Our memory">
+                </div>
+                <div class="photo">
+                    <img src="images/memory2.jpeg" alt="Another memory">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="letter">
+
+            <h2>My Dearest Ayesha,</h2>
+
+            <div class="letter-text" id="letterText"></div>
+
+            <div class="signature">
+                Forever yours,<br>
+                Your Bubu ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="next" onclick="goNext()">
+        Continue Our Story ♡
+    </button>
+
+</div>
+
+<script>
+const message = `Happy Birthday, my love. ❤️
+
+First of all, I want you to know how incredibly special you are to me. I don't think words will ever be enough to explain what you mean to me, but today I want to try.
+
+Out of all the people in this world, I'm so lucky that I got you. You came into my life and slowly became someone I never want to imagine my days without. Your smile, your little talks, your happiness, even your silly moments — every little thing about you means so much to me.
+
+I may not always be perfect. Sometimes I may not express my feelings properly, and sometimes I may make mistakes. But please never doubt how much I love you. I want to be there for your happiest moments, your difficult days, your dreams and everything in between.
+
+I wish I could give you every beautiful thing this world has to offer. I wish I could take away every sadness and replace it with a thousand reasons to smile.
+
+As you begin another year of your beautiful life, I hope you achieve everything your heart wishes for. I hope you always feel loved, appreciated, protected and understood.
+
+And if I get to be a part of that happiness, I would consider myself the luckiest person.
+
+Thank you for being you. Thank you for being my favourite person, my happiness and my beautiful girl.
+
+No matter how many birthdays come and go, I hope I get to celebrate many more of them with you.
+
+I love you more than these words can ever say.
+
+Happy Birthday once again, my baby. ❤️`;
+
+let index = 0;
+const letterText = document.getElementById("letterText");
+
+function typeLetter() {
+    if (index < message.length) {
+        letterText.textContent += message.charAt(index);
+        index++;
+        setTimeout(typeLetter, 25);
+    }
+}
+
+typeLetter();
+
+function goNext() {
+    window.parent.navigateTo("memories.html");
+}
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = Math.random() > .5 ? "♡" : "❀";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 18) + "px";
+    petal.style.animationDuration = (6 + Math.random() * 7) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 14000);
+}
+
+setInterval(createPetal, 500);
+</script>
+
+</body>
+</html>

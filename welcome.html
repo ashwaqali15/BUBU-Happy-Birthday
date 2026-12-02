@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    color: white;
+    background:
+        linear-gradient(rgba(35, 5, 22, .55), rgba(35, 5, 22, .7)),
+        radial-gradient(circle at center, #a83d68, #4b1738, #180d19);
+}
+
+.content {
+    text-align: center;
+    padding: 25px;
+    animation: appear 2s ease;
+    z-index: 2;
+}
+
+.small {
+    color: #ffd5e5;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    color: #ffe3ed;
+    text-shadow: 0 0 25px #ff83b5;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    color: #ffe2ec;
+    margin-bottom: 35px;
+}
+
+button {
+    padding: 16px 35px;
+    border: 1px solid #ffd2e2;
+    border-radius: 40px;
+    background: #e878a2;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 0 25px #e878a288;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #f49abb;
+    box-shadow: 0 0 35px #ffb6d0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ffb5ce;
+    opacity: .7;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: .8;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="content">
+    <div class="small">A LITTLE WORLD MADE JUST FOR YOU</div>
+
+    <h1>Happy Birthday,<br>My Love ❤️</h1>
+
+    <p>Today, the whole world feels a little more beautiful<br>because you were born.</p>
+
+    <button onclick="beginSurprise()">See Your Surprise ♡</button>
+</div>
+
+<script>
+function beginSurprise() {
+    window.parent.startMusic();
+    window.parent.navigateTo("secret.html");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>

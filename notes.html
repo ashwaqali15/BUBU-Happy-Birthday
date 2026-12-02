@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Five Little Love Notes ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 15%, #63344b, transparent 40%),
+        radial-gradient(circle at 85% 85%, #54243c, transparent 45%),
+        #170e17;
+    font-family: Georgia, serif;
+    color: #ffe6ef;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 45px 20px 60px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 43px);
+    color: #ffc1d6;
+    text-shadow: 0 0 20px #ed80a9;
+    animation: fadeIn 1.5s ease;
+}
+
+.subtitle {
+    margin-top: 12px;
+    margin-bottom: 45px;
+    color: #e5b4c6;
+    font-style: italic;
+}
+
+.notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.note-card {
+    min-width: 0;
+    perspective: 1000px;
+}
+
+.paper {
+    position: relative;
+    min-height: 220px;
+    padding: 25px 20px;
+    background: linear-gradient(135deg, #f6dfc1, #dfb98e, #f4d9b5);
+    color: #583a2b;
+    border: 1px solid #c49a6c;
+    box-shadow: 0 12px 30px #0006;
+    border-radius: 4px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: .8s;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #9d7552;
+    opacity: .5;
+    pointer-events: none;
+}
+
+.paper:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.paper.opened {
+    background: linear-gradient(135deg, #fff0d8, #e8c99f);
+    transform: rotateX(0deg) scale(1.03);
+    cursor: default;
+}
+
+.number {
+    color: #a65c70;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.heart {
+    font-size: 32px;
+    margin: 12px 0;
+    color: #b44f72;
+    animation: heartbeat 1.5s infinite;
+}
+
+.note-title {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #71432f;
+}
+
+.tap {
+    font-size: 13px;
+    font-style: italic;
+    color: #8b624c;
+}
+
+.message {
+    display: none;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 15px;
+    animation: reveal .8s ease;
+}
+
+.paper.opened .message {
+    display: block;
+}
+
+.paper.opened .tap {
+    display: none;
+}
+
+.paper.opened .heart {
+    animation: none;
+}
+
+.progress {
+    margin-top: 38px;
+    color: #f3b8ce;
+    font-size: 15px;
+}
+
+.progress span {
+    color: #fff;
+    font-weight: bold;
+}
+
+.next {
+    margin-top: 28px;
+    padding: 15px 35px;
+    border: 1px solid #ffc0d5;
+    border-radius: 30px;
+    color: white;
+    background: linear-gradient(135deg, #c65380, #92365e);
+    font-size: 16px;
+    cursor: pointer;
+    opacity: .4;
+    pointer-events: none;
+    transition: .4s;
+}
+
+.next.unlocked {
+    opacity: 1;
+    pointer-events: auto;
+    box-shadow: 0 0 25px #ff8db9;
+}
+
+.next.unlocked:hover {
+    transform: scale(1.06);
+}
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    color: #ffabc8;
+    opacity: .65;
+    animation: fall linear forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@media(max-width: 750px) {
+    .notes {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+        gap: 22px;
+    }
+
+    .paper {
+        min-height: 190px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>Five Little Notes For You 💌</h1>
+    <p class="subtitle">A few things my heart always wants to tell you...</p>
+
+    <div class="notes">
+
+        <div class="note-card">
+            <div class="paper" id="note1" onclick="openNote(1)">
+                <div class="number">01 · A LITTLE REMINDER</div>
+                <div class="heart">♡</div>
+                <h2 class="note-title">You Are Special</h2>
+                <p class="tap">Tap to open this little note ♡</p>
+                <p class="message">
+                    Out of billions of people, my heart found you.
+                    You are not just someone in my life; you are one
+                    of the most beautiful parts of it. Never forget
+                    how precious you are to me. ❤️
+                </p>
+            </div>
+        </div>
+
+        <div class="note-card">
+            <div class="paper" id="note2" onclick="openNote(2)">
+                <div class="number">02 · MY FAVOURITE PERSON</div>
+                <div class="heart">♡</div>
+                <h2 class="note-title">Your Smile</h2>
+                <p class="tap">Tap to open this little note ♡</p>
+                <p class="message">
+                    Your smile has a magic of its own.
+                    Even on my hardest days, just thinking
+                    about it makes everything feel a little
+                    brighter. I hope I always give you reasons
+                    to smile. 💗
+                </p>
+            </div>
+        </div>
+
+        <div class="note-card">
+            <div class="paper" id="note3" onclick="openNote(3)">
+                <div class="number">03 · A PROMISE</div>
+                <div class="heart">♡</div>
+                <h2 class="note-title">I'll Be Here</h2>
+                <p class="tap">Tap to open this little note ♡</p>
+                <p class="message">
+                    I cannot promise that every day will be perfect,
+                    but I want to keep choosing you through every
+                    season of life. I want to listen, understand,
+                    support and grow with you. Always. ❤️
+                </p>
+            </div>
+        </div>
+
+        <div class="note-card">
+            <div class="paper" id="note4" onclick="openNote(4)">
+                <div class="number">04 · MY HAPPINESS</div>
+                <div class="heart">♡</div>
+                <h2 class="note-title">Little Things</h2>
+                <p class="tap">Tap to open this little note ♡</p>
+                <p class="message">
+                    It's the little things about you that I love:
+                    your talks, your laugh, your silly moments
+                    and the way you make ordinary days special.
+                    I treasure all of them. 🥹
+                </p>
+            </div>
+        </div>
+
+        <div class="note-card">
+            <div class="paper" id="note5" onclick="openNote(5)">
+                <div class="number">05 · FROM MY HEART</div>
+                <div class="heart">♡</div>
+                <h2 class="note-title">My Favourite Future</h2>
+                <p class="tap">Tap to open this little note ♡</p>
+                <p class="message">
+                    When I imagine beautiful days ahead,
+                    I hope you are there in them.
+                    More memories, more laughter, more birthdays
+                    and countless little moments together.
+                    I love you, my Ayesha. ❤️
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="progress">
+        Love notes opened: <span id="count">0</span> / 5
+    </p>
+
+    <button class="next" id="nextButton" onclick="goNext()">
+        One Last Surprise ♡
+    </button>
+
+</div>
+
+<script>
+const openedNotes = new Set();
+
+function openNote(number) {
+    if (openedNotes.has(number)) return;
+
+    document.getElementById("note" + number)
+        .classList.add("opened");
+
+    openedNotes.add(number);
+
+    document.getElementById("count").textContent =
+        openedNotes.size;
+
+    if (openedNotes.size === 5) {
+        const button = document.getElementById("nextButton");
+        button.classList.add("unlocked");
+        button.textContent = "All five notes opened! One Last Surprise ♡";
+    }
+}
+
+function goNext() {
+    if (openedNotes.size === 5) {
+        window.parent.navigateTo("final.html");
+    }
+}
+
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.className = "petal";
+    petal.textContent = Math.random() > .5 ? "♡" : "❀";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (12 + Math.random() * 18) + "px";
+    petal.style.animationDuration = (6 + Math.random() * 7) + "s";
+
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 14000);
+}
+
+setInterval(createPetal, 600);
+</script>
+
+</body>
+</html>
